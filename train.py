@@ -76,6 +76,7 @@ def validate(model, test_loader, criterion, device):
     返回:
         (平均损失, 准确率) 的元组
     """
+    model.eval()
     running_loss = 0.0
     correct = 0
     total = 0
