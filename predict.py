@@ -38,11 +38,12 @@ def predict_image(model, image_path):
         (预测类别, 置信度, 所有类别概率) 的元组
     """
     # 加载并预处理图片
+    # 使用与训练时一致的归一化参数
     transform = transforms.Compose([
         transforms.Grayscale(num_output_channels=1),
         transforms.Resize((28, 28)),
         transforms.ToTensor(),
-        transforms.Normalize((0.5,), (0.5,))
+        transforms.Normalize((0.1307,), (0.3081,))
     ])
 
     image = Image.open(image_path)
