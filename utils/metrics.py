@@ -29,9 +29,9 @@ def compute_metrics(y_true, y_pred):
 
     metrics = {
         "accuracy": accuracy_score(y_true, y_pred),
-        "precision": precision_score(y_true, y_pred, average="micro"),
-        "recall": recall_score(y_true, y_pred, average="micro"),
-        "f1": f1_score(y_true, y_pred, average="micro"),
+        "precision": precision_score(y_true, y_pred, average="macro"),
+        "recall": recall_score(y_true, y_pred, average="macro"),
+        "f1": f1_score(y_true, y_pred, average="macro"),
         "confusion_matrix": confusion_matrix(y_true, y_pred)
     }
 
