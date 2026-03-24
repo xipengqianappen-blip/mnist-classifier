@@ -14,7 +14,7 @@ from torchvision import transforms
 
 import config
 from models.cnn_model import MNISTClassifier
-from utils.dataset import get_test_loader
+from utils.dataset import get_test_loader, get_transforms
 
 
 def load_model():
@@ -41,8 +41,7 @@ def predict_image(model, image_path):
     transform = transforms.Compose([
         transforms.Grayscale(num_output_channels=1),
         transforms.Resize((28, 28)),
-        transforms.ToTensor(),
-        transforms.Normalize((0.5,), (0.5,))
+        get_transforms()
     ])
 
     image = Image.open(image_path)
