@@ -13,10 +13,11 @@ def get_transforms():
     """
     获取 MNIST 数据集的预处理变换。
     将像素值归一化到标准分布范围。
+    使用 MNIST 数据集的标准均值和标准差。
     """
     transform = transforms.Compose([
         transforms.ToTensor(),
-        transforms.Normalize((0.5,), (0.5,))
+        transforms.Normalize((0.1307,), (0.3081,))
     ])
     return transform
 
